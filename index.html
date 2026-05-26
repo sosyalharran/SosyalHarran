@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>SosyalHarran</title>
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SosyalHarran" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1A2F6B" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/icon-192.png" />
+
+    <!-- SEO -->
+    <meta name="description" content="SosyalHarran - Harran Üniversitesi'nin sosyal platformu" />
+    <meta name="keywords" content="SosyalHarran, Harran Üniversitesi, Şanlıurfa, sosyal medya, HRÜ" />
+    <meta name="author" content="SosyalHarran" />
+    <meta property="og:title" content="SosyalHarran" />
+    <meta property="og:description" content="Harran Üniversitesi'nin sosyal platformu" />
+    <meta property="og:url" content="https://www.sosyalharran.com" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://www.sosyalharran.com/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="SosyalHarran" />
+    <meta name="twitter:description" content="Harran Üniversitesi'nin sosyal platformu" />
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3351317196955957" crossorigin="anonymous"></script>
+
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { height: 100%; background: #080e18; }
+      #root { min-height: 100vh; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('SW kayıtlı:', reg.scope))
+            .catch(err => console.log('SW hatası:', err));
+        });
+      }
+    </script>
+  </body>
+</html>
